@@ -1,0 +1,99 @@
+.heel-pad-colors.disabled {
+  opacity: 0.5;
+}
+
+.color-option:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Separación entre cada bloque */
+.color-section,
+.heel-pad-section {
+  margin-bottom: 30px;
+}
+
+/* Títulos */
+.color-section h3,
+.heel-pad-colors h3 {
+  margin-bottom: 12px;
+}
+
+/* Nombre del color seleccionado */
+.color-section h3 span,
+.heel-pad-colors h3 span {
+  font-weight: normal;
+  text-transform: uppercase;
+}
+
+/* Contenedor de colores */
+.color-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Botón de color */
+.color-option {
+  width: 42px;
+  height: 42px;
+
+  padding: 0;
+
+  border: 2px solid #ccc;
+  cursor: pointer;
+
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease;
+}
+
+/* Colores de goma y borde */
+.color-option.square {
+  border-radius: 3px;
+}
+
+/* Colores de talonera */
+.color-option.circle {
+  border-radius: 50%;
+}
+
+/* Al pasar el ratón */
+.color-option:hover:not(:disabled) {
+  transform: scale(1.08);
+  border-color: #555;
+}
+
+/* Color seleccionado */
+.color-option.selected {
+  border: 3px solid #000;
+  outline: 2px solid #fff;
+  box-shadow: 0 0 0 2px #000;
+}
+
+/* Talonera */
+.heel-pad-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 18px;
+
+  cursor: pointer;
+}
+
+/* Bloque deshabilitado de talonera */
+.heel-pad-colors.disabled {
+  opacity: 0.4;
+}
+
+/* Colores deshabilitados */
+.color-option:disabled {
+  cursor: not-allowed;
+}
+
+/* Texto informativo */
+.heel-pad-info {
+  margin-top: 15px;
+  font-size: 14px;
+}

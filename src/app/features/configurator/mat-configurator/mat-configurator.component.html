@@ -1,0 +1,97 @@
+<h2>Configuración de alfombrilla</h2>
+
+@if (colors.length === 0) {
+<p>Cargando colores...</p>
+} @else {
+
+<!-- COLOR PRINCIPAL -->
+<section class="color-section">
+  <h3>
+    Color principal:
+    <span>{{ getColorName(selectedMainColorId) }}</span>
+  </h3>
+
+  <div class="color-grid">
+    @for (color of colors; track color.id) {
+    <button
+      type="button"
+      class="color-option square"
+      [style.backgroundColor]="color.hexColor"
+      [class.selected]="color.id === selectedMainColorId"
+      (click)="onMainColorSelect(color.id)"
+      [attr.aria-label]="color.name"
+      [title]="color.name">
+    </button>
+    }
+  </div>
+</section>
+
+<!-- COLOR DEL BORDE -->
+<section class="color-section">
+  <h3>
+    Color del borde:
+    <span>{{ getColorName(selectedBorderColorId) }}</span>
+  </h3>
+
+  <div class="color-grid">
+    @for (color of colors; track color.id) {
+    <button
+      type="button"
+      class="color-option square"
+      [style.backgroundColor]="color.hexColor"
+      [class.selected]="color.id === selectedBorderColorId"
+      (click)="onBorderColorSelect(color.id)"
+      [attr.aria-label]="color.name"
+      [title]="color.name">
+    </button>
+    }
+  </div>
+</section>
+
+<!-- TALONERA -->
+<section class="heel-pad-section">
+
+  <h3>Talonera</h3>
+
+  <label class="heel-pad-toggle">
+    <input
+      type="checkbox"
+      [checked]="includeHeelPad"
+      (change)="onHeelPadToggle($event)">
+
+    Incluir talonera
+  </label>
+
+  <!-- COLOR DE TALONERA -->
+  <div
+    class="heel-pad-colors"
+    [class.disabled]="!includeHeelPad">
+
+    <h3>
+      Color de la talonera:
+      <span>{{ getColorName(selectedHeelPadColorId) }}</span>
+    </h3>
+
+    <div class="color-grid">
+      @for (color of colors; track color.id) {
+      <button
+        type="button"
+        class="color-option circle"
+        [style.backgroundColor]="color.hexColor"
+        [class.selected]="color.id === selectedHeelPadColorId"
+        [disabled]="!includeHeelPad"
+        (click)="onHeelPadColorSelect(color.id)"
+        [attr.aria-label]="color.name"
+        [title]="color.name">
+      </button>
+      }
+    </div>
+
+    <p class="heel-pad-info">
+      Por defecto, el color de la talonera será el mismo que el color de la alfombrilla.
+    </p>
+
+  </div>
+
+</section>
+}

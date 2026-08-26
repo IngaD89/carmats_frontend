@@ -1,0 +1,21 @@
+<h2>Modelos</h2>
+
+<select
+  [disabled]="!brandId"
+  [value]="selectedModelId"
+  (change)="onModelChange($event)">
+
+  <option value="">
+<!--    @if (!brandId) {-->
+<!--    Selecciona primero una marca-->
+<!--    } @else {-->
+    Selecciona un modelo
+<!--    }-->
+  </option>
+
+  @for (model of models; track model.id) {
+  <option [value]="model.id">
+    {{ model.name }}
+  </option>
+  }
+</select>

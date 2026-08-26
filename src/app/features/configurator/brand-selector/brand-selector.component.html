@@ -1,0 +1,21 @@
+<h2>Marcas</h2>
+
+@if (brands.length === 0) {
+<p>Cargando marcas...</p>
+} @else {
+<select (change)="onBrandChange($event)">
+  <option value="">Selecciona una marca</option>
+
+  @for (brand of brands; track brand.id) {
+  <option [value]="brand.id">
+    {{ brand.name }}
+  </option>
+  }
+</select>
+}
+
+<app-model-selector
+  [brandId]="selectedBrandId">
+</app-model-selector>
+
+<app-mat-configurator></app-mat-configurator>
